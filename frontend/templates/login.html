@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Food Delivery Tracker</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <span class="pizza-emoji">🍕</span>
+                <h1>Food Delivery Tracker</h1>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                </div>
+
+                <div class="role-selector">
+                    <label>Login as:</label>
+                    <div class="role-buttons">
+                        <button type="button" class="role-btn" data-username="admin" data-password="admin123">
+                            👨‍💼 Admin
+                        </button>
+                        <button type="button" class="role-btn" data-username="restaurant" data-password="restaurant123">
+                            🍽️ Restaurant
+                        </button>
+                        <button type="button" class="role-btn" data-username="delivery" data-password="delivery123">
+                            🚗 Delivery
+                        </button>
+                        <button type="button" class="role-btn" data-username="customer" data-password="customer123">
+                            👤 Customer
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn">Login</button>
+
+                <div id="errorMessage" class="error-message"></div>
+            </form>
+
+            <div class="demo-info">
+                <p><strong>Quick Login:</strong> Click any role button above</p>
+                <ul>
+                    <li>Admin: Full system access</li>
+                    <li>Restaurant: Order management</li>
+                    <li>Delivery: Tracking dashboard</li>
+                    <li>Customer: Place orders</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/login.js"></script>
+</body>
+
+</html>

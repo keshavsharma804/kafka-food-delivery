@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Food Delivery Tracker</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="pizza-emoji">🍕</span>
+            <h1>Food Delivery Tracker</h1>
+        </div>
+        <div class="nav-items">
+            <span id="userRole" class="user-role"></span>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="menu">
+                <li class="menu-item active" data-view="overview">
+                    <span>📊</span> Overview
+                </li>
+                <li class="menu-item" data-view="orders">
+                    <span>🛍️</span> Orders
+                </li>
+                <li class="menu-item" data-view="delivery">
+                    <span>🚗</span> Delivery Tracking
+                </li>
+                <li class="menu-item" data-view="analytics">
+                    <span>📈</span> Analytics
+                </li>
+                <li class="menu-item" data-view="create">
+                    <span>➕</span> Create Order
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview-section" class="content-section active">
+                <h2>System Overview</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🛍️</div>
+                        <div class="stat-info">
+                            <h3>Total Orders</h3>
+                            <p class="stat-value" id="totalOrders">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🍽️</div>
+                        <div class="stat-info">
+                            <h3>Restaurant Updates</h3>
+                            <p class="stat-value" id="restaurantUpdates">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🚗</div>
+                        <div class="stat-info">
+                            <h3>Active Deliveries</h3>
+                            <p class="stat-value" id="activeDeliveries">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📍</div>
+                        <div class="stat-info">
+                            <h3>Live Tracking</h3>
+                            <p class="stat-value" id="liveTracking">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Activity Feed -->
+                <div class="activity-feed">
+                    <h3>Real-Time Activity Feed</h3>
+                    <div id="activityFeed" class="feed-container"></div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders-section" class="content-section">
+                <h2>Recent Orders</h2>
+                <div id="ordersContainer" class="orders-grid"></div>
+            </section>
+
+            <!-- Delivery Tracking Section -->
+            <section id="delivery-section" class="content-section">
+                <h2>Delivery Tracking</h2>
+                <div id="deliveryContainer" class="delivery-grid"></div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics-section" class="content-section">
+                <h2>Analytics Dashboard</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Acceptance Rate</h3>
+                        <div class="big-number" id="acceptanceRate">0%</div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Total Revenue</h3>
+                        <div class="big-number" id="totalRevenue">$0</div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Avg Delivery Time</h3>
+                        <div class="big-number" id="avgDeliveryTime">0 min</div>
+                    </div>
+                </div>
+                <div id="topRestaurants" class="top-restaurants"></div>
+            </section>
+
+            <!-- Create Order Section -->
+            <section id="create-section" class="content-section">
+                <h2>Create New Order</h2>
+                <form id="createOrderForm" class="order-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerName">Customer Name</label>
+                            <input type="text" id="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Phone</label>
+                            <input type="tel" id="customerPhone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerAddress">Delivery Address</label>
+                        <textarea id="customerAddress" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="restaurant">Restaurant</label>
+                        <select id="restaurant" required>
+                            <option value="">Select Restaurant</option>
+                            <option value="Pizza Palace">🍕 Pizza Palace</option>
+                            <option value="Burger King">🍔 Burger King</option>
+                            <option value="Sushi World">🍣 Sushi World</option>
+                            <option value="Taco Bell">🌮 Taco Bell</option>
+                            <option value="Pasta House">🍝 Pasta House</option>
+                            <option value="Chinese Garden">🥡 Chinese Garden</option>
+                        </select>
+                    </div>
+
+                    <div id="itemsContainer"></div>
+
+                    <button type="button" id="addItemBtn" class="secondary-btn">+ Add Item</button>
+                    <button type="submit" class="primary-btn">Place Order</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- WebSocket Status Indicator -->
+    <div id="wsStatus" class="ws-status">
+        <span class="status-dot"></span>
+        <span class="status-text">Connected</span>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+
+</html>

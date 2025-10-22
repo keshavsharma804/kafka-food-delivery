@@ -1,0 +1,41 @@
+name: Code Quality Checks
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  code-quality:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        pip install black isort pylint mypy bandit safety
+    
+    - name: Format check with Black
+      run: black --check .
+    
+    - name: Import sort check
+      run: isort --check-only .
+    
+    - name: Lint with Pylint
+      run: pylint **/*.py --exit-zero
+    
+    - name: Type check with MyPy
+      run: mypy . --ignore-missing-imports --exit-zero
+    
+    - name: Security check with Bandit
+      run: bandit -r . -f json -o bandit-report.json || true
+    
+    - name: Check dependencies for vulnerabilities
+      run: safety check --json || true
